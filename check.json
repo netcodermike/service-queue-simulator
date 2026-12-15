@@ -7,5 +7,162 @@
     "maxWait": 2,
     "meanWait": 1,
     "lastFinish": 6
-  }
+  },
+  "cases": [
+    {
+      "input": {
+        "desks": 2,
+        "jobs": [
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "maxWait": 0,
+        "meanWait": 0,
+        "lastFinish": 12,
+        "log": [
+          {
+            "desk": 1,
+            "arrival": 0,
+            "start": 0,
+            "finish": 5,
+            "wait": 0
+          },
+          {
+            "desk": 2,
+            "arrival": 1,
+            "start": 1,
+            "finish": 2,
+            "wait": 0
+          },
+          {
+            "desk": 1,
+            "arrival": 10,
+            "start": 10,
+            "finish": 12,
+            "wait": 0
+          }
+        ],
+        "utilization": [
+          {
+            "desk": 1,
+            "jobs": 2,
+            "busyTime": 7,
+            "busyPct": 58.33
+          },
+          {
+            "desk": 2,
+            "jobs": 1,
+            "busyTime": 1,
+            "busyPct": 8.33
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "desks": 2,
+        "jobs": [
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "maxWait": 3,
+        "meanWait": 1.5,
+        "lastFinish": 6,
+        "log": [
+          {
+            "desk": 1,
+            "arrival": 0,
+            "start": 0,
+            "finish": 5,
+            "wait": 0
+          },
+          {
+            "desk": 2,
+            "arrival": 0,
+            "start": 0,
+            "finish": 5,
+            "wait": 0
+          },
+          {
+            "desk": 1,
+            "arrival": 2,
+            "start": 5,
+            "finish": 6,
+            "wait": 3
+          },
+          {
+            "desk": 2,
+            "arrival": 2,
+            "start": 5,
+            "finish": 6,
+            "wait": 3
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "desks": 1,
+        "jobs": []
+      },
+      "expected": {
+        "maxWait": 0,
+        "meanWait": 0,
+        "lastFinish": 0,
+        "log": [],
+        "utilization": [
+          {
+            "desk": 1,
+            "jobs": 0,
+            "busyTime": 0,
+            "busyPct": 0
+          }
+        ]
+      }
+    },
+    {
+      "input": {
+        "desks": 2,
+        "jobs": [
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      "error": "ordered arrivals and positive durations"
+    }
+  ]
 }
